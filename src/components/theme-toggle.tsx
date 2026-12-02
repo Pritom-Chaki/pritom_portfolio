@@ -16,8 +16,8 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="w-9 h-9 flex items-center justify-center rounded-lg transition-colors"
-      style={{ border: "1px solid var(--bdr)", color: "var(--muted-fg)" }}
+      className="w-9 h-9 flex items-center justify-center rounded-full transition-opacity hover:opacity-60"
+      style={{ border: "1px solid color-mix(in srgb, currentColor 25%, transparent)", color: "inherit" }}
       aria-label="Toggle theme"
     >
       {theme === "dark" ? (

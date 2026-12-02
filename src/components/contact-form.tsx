@@ -59,12 +59,7 @@ export function ContactForm() {
           name="name"
           required
           placeholder="Your name"
-          className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none transition-colors"
-          style={{
-            borderColor: "var(--bdr)",
-            backgroundColor: "var(--card-bg)",
-            color: "var(--fg)",
-          }}
+          className="field"
         />
       </div>
 
@@ -78,12 +73,7 @@ export function ContactForm() {
           name="email"
           required
           placeholder="your@email.com"
-          className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none transition-colors"
-          style={{
-            borderColor: "var(--bdr)",
-            backgroundColor: "var(--card-bg)",
-            color: "var(--fg)",
-          }}
+          className="field"
         />
       </div>
 
@@ -97,12 +87,7 @@ export function ContactForm() {
           required
           rows={5}
           placeholder="Your message..."
-          className="w-full rounded-lg border px-4 py-2.5 text-sm outline-none transition-colors resize-vertical"
-          style={{
-            borderColor: "var(--bdr)",
-            backgroundColor: "var(--card-bg)",
-            color: "var(--fg)",
-          }}
+          className="field resize-y"
         />
       </div>
 
@@ -122,7 +107,7 @@ export function ContactForm() {
       </button>
 
       {status === "success" && (
-        <p className="text-sm text-center font-medium" style={{ color: "var(--primary)" }}>
+        <p className="text-sm text-center font-medium" style={{ color: "var(--hot)" }}>
           Message sent successfully! I&apos;ll get back to you soon.
         </p>
       )}

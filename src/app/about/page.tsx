@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/constants";
+import { SectionHeading } from "@/components/section-heading";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 export const metadata: Metadata = {
   title: "About",
@@ -8,6 +10,17 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/about`,
   },
 };
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <section className="grid gap-6 border-t py-14 md:grid-cols-[1fr_2fr]" style={{ borderColor: "var(--bdr)" }}>
+      <Reveal>
+        <h2 className="text-[2rem]">{label}</h2>
+      </Reveal>
+      <div>{children}</div>
+    </section>
+  );
+}
 
 export default function AboutPage() {
   const services = [
@@ -27,98 +40,102 @@ export default function AboutPage() {
     },
   ];
 
+  const byCategory = Object.entries(
+    siteConfig.skills.reduce(
+      (acc, skill) => {
+        (acc[skill.category] ||= []).push(skill.name);
+        return acc;
+      },
+      {} as Record<string, string[]>,
+    ),
+  );
+
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-      <div className="animate-fade-in">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          About Me
-        </h1>
-        <p className="mt-4 text-lg" style={{ color: "var(--muted-fg)" }}>
-          Software developer from Bangladesh
-        </p>
-      </div>
+    <div className="page-shell">
+      <SectionHeading as="h1" eyebrow={siteConfig.author.location} title="About Me" italic="the short version.">
+        <span style={{ color: "var(--fg)" }}>Software developer from Bangladesh.</span>{" "}
+        {siteConfig.author.role}
+      </SectionHeading>
 
-      <div className="mt-10 space-y-10 animate-fade-in-delay-1">
-        <section>
-          <h2 className="text-xl font-semibold">Who I Am</h2>
-          <div className="mt-4 space-y-4 leading-relaxed" style={{ color: "var(--muted-fg)" }}>
-            <p>
-              I&apos;m Pritom Chaki, a passionate software developer based in
-              Bangladesh. I love coding and app development with a passion, and
-              solving challenging problems by working with others to hit deadlines.
-            </p>
-            <p>
-              I specialize in Flutter, Laravel, and mobile app development. Beyond
-              mobile, I work with modern web technologies including React, Next.js,
-              and TypeScript. I believe in writing clean, maintainable code and
-              continuously improving my skills.
-            </p>
-            <p>
-              I&apos;m an active open-source contributor with Flutter packages
-              published on pub.dev. I enjoy sharing knowledge through blog posts
-              and helping other developers learn and grow.
-            </p>
-          </div>
-        </section>
+      <div className="mx-auto mt-20 max-w-6xl px-5 sm:px-8 lg:px-10">
+        <Row label="Who I Am">
+          <Reveal delay={0.08}>
+            <div className="space-y-5 text-[18px] leading-relaxed" style={{ color: "var(--muted-fg)" }}>
+              <p className="font-display text-[28px] leading-[1.3]" style={{ color: "var(--fg)" }}>
+                I&apos;m Pritom Chaki, a passionate software developer based in Bangladesh. I love coding and app
+                development with a passion, and solving challenging problems by working with others to hit deadlines.
+              </p>
+              <p>
+                I specialize in Flutter, Laravel, and mobile app development. Beyond mobile, I work with modern web
+                technologies including React, Next.js, and TypeScript. I believe in writing clean, maintainable code
+                and continuously improving my skills.
+              </p>
+              <p>
+                I&apos;m an active open-source contributor with Flutter packages published on pub.dev. I enjoy sharing
+                knowledge through blog posts and helping other developers learn and grow.
+              </p>
+            </div>
+          </Reveal>
+        </Row>
 
-        <section>
-          <h2 className="text-xl font-semibold">What I Do</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {services.map((item) => (
-              <div key={item.title} className="card p-5">
-                <h3 className="font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm" style={{ color: "var(--muted-fg)" }}>{item.desc}</p>
-              </div>
+        <Row label="What I Do">
+          <RevealGroup
+            className="grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2"
+            style={{ background: "var(--bdr)", borderColor: "var(--bdr)" }}
+          >
+            {services.map((item, i) => (
+              <RevealItem key={item.title} className="p-6" style={{ background: "var(--card)" }}>
+                <p className="font-mono text-[12px]" style={{ color: "var(--hot)" }}>
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3 className="font-display mt-3 text-[26px] leading-tight">{item.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed" style={{ color: "var(--muted-fg)" }}>
+                  {item.desc}
+                </p>
+              </RevealItem>
             ))}
-          </div>
-        </section>
+          </RevealGroup>
+        </Row>
 
-        <section>
-          <h2 className="text-xl font-semibold">Skills</h2>
-          <div className="mt-4 space-y-4">
-            {Object.entries(
-              siteConfig.skills.reduce(
-                (acc, skill) => {
-                  if (!acc[skill.category]) acc[skill.category] = [];
-                  acc[skill.category].push(skill.name);
-                  return acc;
-                },
-                {} as Record<string, string[]>
-              )
-            ).map(([category, skills]) => (
-              <div key={category}>
-                <h3 className="text-sm font-medium uppercase tracking-wider" style={{ color: "var(--muted-fg)" }}>
-                  {category}
-                </h3>
-                <div className="mt-2 flex flex-wrap gap-2">
+        <Row label="Skills">
+          <RevealGroup className="space-y-6">
+            {byCategory.map(([category, skills]) => (
+              <RevealItem key={category} className="grid gap-3 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+                <h3 className="eyebrow">{category}</h3>
+                <div className="flex flex-wrap gap-2">
                   {skills.map((skill) => (
                     <span key={skill} className="skill-badge">
                       {skill}
                     </span>
                   ))}
                 </div>
-              </div>
+              </RevealItem>
             ))}
-          </div>
-        </section>
+          </RevealGroup>
+        </Row>
 
-        <section>
-          <h2 className="text-xl font-semibold">Experience</h2>
-          <div className="mt-4 space-y-6">
+        <Row label="Experience">
+          <RevealGroup>
             {experiences.map((exp) => (
-              <div key={exp.role} className="card p-5">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+              <RevealItem key={exp.role} className="card p-6">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                   <div>
-                    <h3 className="font-semibold">{exp.role}</h3>
-                    <p className="text-sm" style={{ color: "var(--primary)" }}>{exp.company}</p>
+                    <h3 className="font-display text-[28px] leading-tight">{exp.role}</h3>
+                    <p className="text-[15px]" style={{ color: "var(--hot)" }}>
+                      {exp.company}
+                    </p>
                   </div>
-                  <p className="text-sm" style={{ color: "var(--muted-fg)" }}>{exp.period}</p>
+                  <p className="font-mono text-[13px]" style={{ color: "var(--muted-fg)" }}>
+                    {exp.period}
+                  </p>
                 </div>
-                <p className="mt-3 text-sm" style={{ color: "var(--muted-fg)" }}>{exp.description}</p>
-              </div>
+                <p className="mt-4 text-[15px] leading-relaxed" style={{ color: "var(--muted-fg)" }}>
+                  {exp.description}
+                </p>
+              </RevealItem>
             ))}
-          </div>
-        </section>
+          </RevealGroup>
+        </Row>
       </div>
     </div>
   );

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
+import Link from "next/link";
 import { siteConfig } from "@/lib/constants";
+import { Reveal } from "@/components/motion";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -79,42 +81,50 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
-      <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-        <header className="animate-fade-in">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <time dateTime={post.date}>
-              {new Date(post.date).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </time>
-            <span>&middot;</span>
-            <span>{post.readingTime}</span>
-          </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-            {post.title}
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            {post.description}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-primary"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+      <article className="page-shell">
+        <header className="mx-auto max-w-4xl px-5 sm:px-8">
+          <Reveal>
+            <Link href="/blog" className="wipe-link text-[14px]" style={{ color: "var(--muted-fg)" }}>
+              &larr; All posts
+            </Link>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <p className="eyebrow mt-10">
+              <time dateTime={post.date}>
+                {new Date(post.date).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </time>
+              <span> · </span>
+              <span>{post.readingTime}</span>
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <h1 className="mt-5" style={{ fontSize: "clamp(2.5rem, 5.5vw, 4.25rem)" }}>
+              {post.title}
+            </h1>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <p className="mt-6 max-w-2xl text-[19px] leading-relaxed" style={{ color: "var(--muted-fg)" }}>
+              {post.description}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-1.5">
+              {post.tags.map((tag) => (
+                <span key={tag} className="tag">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </Reveal>
         </header>
 
-        <hr className="my-8 border-border" />
+        <hr className="mx-auto my-14 max-w-4xl" style={{ borderColor: "var(--bdr)" }} />
 
-        <div className="prose animate-fade-in-delay-1">
+        <Reveal delay={0.2} className="prose mx-auto px-5 sm:px-8">
           <MDXRemote source={post.content} />
-        </div>
+        </Reveal>
       </article>
     </>
   );

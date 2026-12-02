@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { siteConfig } from "@/lib/constants";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { ContactForm } from "@/components/contact-form";
+import { SectionHeading } from "@/components/section-heading";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -78,56 +80,57 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      <div className="animate-fade-in">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Get in Touch
-        </h1>
-        <p className="mt-4 text-lg" style={{ color: "var(--muted-fg)" }}>
-          Have a project in mind, want to collaborate, or just want to say hello?
-          Feel free to reach out.
-        </p>
-      </div>
+    <div className="page-shell">
+      <SectionHeading as="h1" eyebrow="Contact" title="Get in Touch" italic="say hello.">
+        Have a project in mind, want to collaborate, or just want to say hello? Feel free to reach out.
+      </SectionHeading>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-2 animate-fade-in-delay-1">
-        {/* Left: Social Links */}
+      <div className="mx-auto mt-16 grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:px-10">
+        {/* Left: social links */}
         <div>
-          <div className="mb-6">
-            <h2 className="text-lg font-semibold mb-3">Quick Copy</h2>
+          <Reveal>
+            <p className="eyebrow mb-3">Quick Copy</p>
             <CopyEmailButton />
-          </div>
+          </Reveal>
 
-          <div className="grid gap-4 grid-cols-2">
+          <RevealGroup className="mt-10 border-b" style={{ borderColor: "var(--bdr)" }}>
             {contactMethods.map((method) => (
-              <a
-                key={method.name}
-                href={method.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card group flex items-start gap-4 p-5"
-              >
-                <div style={{ color: "var(--muted-fg)" }} className="group-hover:!text-[var(--primary)] transition-colors">
-                  {method.icon}
-                </div>
-                <div>
-                  <h3 className="font-semibold">{method.name}</h3>
-                  <p className="mt-1 text-sm" style={{ color: "var(--muted-fg)" }}>{method.value}</p>
-                </div>
-              </a>
+              <RevealItem key={method.name}>
+                <a
+                  href={method.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-5 border-t py-5"
+                  style={{ borderColor: "var(--bdr)" }}
+                >
+                  <span className="transition-colors group-hover:text-[var(--hot)]" style={{ color: "var(--muted-fg)" }}>
+                    {method.icon}
+                  </span>
+                  <span className="font-display flex-1 text-[26px] leading-none">{method.name}</span>
+                  <span className="text-[14px]" style={{ color: "var(--muted-fg)" }}>
+                    {method.value}
+                  </span>
+                  <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                    &rarr;
+                  </span>
+                </a>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
 
-        {/* Right: Contact Form */}
-        <div className="card p-8 h-fit">
-          <h2 className="text-xl font-semibold">Send me a Message</h2>
-          <p className="mt-2 mb-6 text-sm" style={{ color: "var(--muted-fg)" }}>
+        {/* Right: contact form */}
+        <Reveal delay={0.1} className="card h-fit p-8 sm:p-10">
+          <h2 className="text-[2.25rem]">
+            Send me a <em>Message</em>
+          </h2>
+          <p className="mb-8 mt-2 text-[15px]" style={{ color: "var(--muted-fg)" }}>
             Fill out the form below and I&apos;ll get back to you as soon as possible.
           </p>
           <Suspense fallback={null}>
             <ContactForm />
           </Suspense>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

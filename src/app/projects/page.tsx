@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/constants";
 import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/project-card";
+import { SectionHeading } from "@/components/section-heading";
+import { RevealGroup, RevealItem } from "@/components/motion";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -13,21 +15,18 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
-      <div className="animate-fade-in">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Projects
-        </h1>
-        <p className="mt-4 text-lg text-muted-foreground">
-          A collection of projects I&apos;ve built, from mobile apps to web applications
-        </p>
-      </div>
+    <div className="page-shell">
+      <SectionHeading as="h1" eyebrow={`Projects · ${projects.length}`} title="Projects" italic="from idea to app store.">
+        A collection of projects I&apos;ve built, from mobile apps to web applications
+      </SectionHeading>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 animate-fade-in-delay-1">
+      <RevealGroup className="mx-auto mt-16 grid max-w-6xl gap-5 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 lg:px-10">
         {projects.map((project) => (
-          <ProjectCard key={project.title} project={project} />
+          <RevealItem key={project.title}>
+            <ProjectCard project={project} />
+          </RevealItem>
         ))}
-      </div>
+      </RevealGroup>
     </div>
   );
 }
