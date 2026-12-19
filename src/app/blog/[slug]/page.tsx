@@ -119,9 +119,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         <hr className="mx-auto my-14 max-w-4xl" style={{ borderColor: "var(--bdr)" }} />
 
-        <Reveal delay={0.2} className="prose mx-auto px-5 sm:px-8">
+        <div className="prose mx-auto px-5 sm:px-8">
           <MDXRemote source={post.content} />
-        </Reveal>
+        </div>
       </article>
     </>
   );

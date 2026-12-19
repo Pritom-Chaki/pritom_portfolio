@@ -25,7 +25,8 @@ export function Reveal({
       className={className}
       initial={{ opacity: 0, y, filter: "blur(6px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.2 }}
+      // "some", not a fraction: content taller than the screen never reaches one.
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.9, ease: EASE, delay }}
     >
       {children}

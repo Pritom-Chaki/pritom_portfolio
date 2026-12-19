@@ -1380,7 +1380,7 @@ main .bl-title {
   isolation: isolate;
 }
 
-.bl-media video {
+.bl-media img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1452,10 +1452,10 @@ main .bl-title {
   border-right-width: 1.5px;
 }
 
-.bl-featured:hover .bl-media video,
-.bl-card:hover .bl-media video,
-.bl-featured:focus-visible .bl-media video,
-.bl-card:focus-visible .bl-media video {
+.bl-featured:hover .bl-media img,
+.bl-card:hover .bl-media img,
+.bl-featured:focus-visible .bl-media img,
+.bl-card:focus-visible .bl-media img {
   transform: scale(1.08);
 }
 
@@ -1521,7 +1521,7 @@ main .bl-title {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bl-media video,
+  .bl-media img,
   .bl-media-plus,
   .bl-all {
     transition: none;

@@ -3,13 +3,10 @@ import type { BlogPost } from "@/lib/blog";
 import { siteConfig } from "@/lib/constants";
 import { BlogMedia } from "./blog-media";
 
-const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P";
-const FEATURED_VIDEO = `${CDN}/hf_20260507_155500_808e6fdd-761f-4acd-b3be-cb7e6e700def.mp4`;
-const GRID_VIDEOS = [
-  `${CDN}/hf_20260506_030111_a9e15665-d379-4a7f-8116-695bbe452ad1.mp4`,
-  `${CDN}/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4`,
-  `${CDN}/hf_20260507_154232_f8809bd2-a6c3-4a38-908d-2005e5b3cb3e.mp4`,
-];
+/** The post's own cover, or its generated share card when it has none. */
+function coverOf(post: BlogPost) {
+  return post.image || `/blog/${post.slug}/opengraph-image`;
+}
 
 // The four category colours from the design, assigned per tag name so a
 // tag always gets the same colour.
@@ -31,7 +28,7 @@ export function CategoryBadge({ post }: { post: BlogPost }) {
   );
 }
 
-/** Full-width two-column card: video left, story right. */
+/** Full-width two-column card: cover left, story right. */
 export function BlogFeatured({ post }: { post: BlogPost }) {
   // "package_name: Headline" reads better as a small label over the headline.
   const colon = post.title.indexOf(":");
@@ -39,7 +36,7 @@ export function BlogFeatured({ post }: { post: BlogPost }) {
   const headline = colon > 0 ? post.title.slice(colon + 1).trim() : post.title;
   return (
     <Link href={`/blog/${post.slug}`} className="bl-featured">
-      <BlogMedia src={FEATURED_VIDEO} className="bl-featured-media" />
+      <BlogMedia src={coverOf(post)} className="bl-featured-media" />
       <div className="bl-featured-body">
         <span className="bl-must">Must Read</span>
         <h3 className="bl-featured-title">
@@ -58,11 +55,11 @@ export function BlogFeatured({ post }: { post: BlogPost }) {
   );
 }
 
-/** Standard grid card: 16:10 video, title with the category badge on the right. */
-export function BlogCard({ post, index = 0 }: { post: BlogPost; index?: number }) {
+/** Standard grid card: 16:10 cover, title with the category badge on the right. */
+export function BlogCard({ post }: { post: BlogPost }) {
   return (
     <Link href={`/blog/${post.slug}`} className="bl-card">
-      <BlogMedia src={GRID_VIDEOS[index % GRID_VIDEOS.length]} className="bl-card-media" />
+      <BlogMedia src={coverOf(post)} className="bl-card-media" />
       <div className="bl-card-row">
         <h3 className="bl-card-title">{post.title}</h3>
         <CategoryBadge post={post} />
@@ -112,8 +109,8 @@ export function BlogShowcase({
 
       {grid.length > 0 && (
         <div className="bl-grid">
-          {grid.map((post, i) => (
-            <BlogCard key={post.slug} post={post} index={i} />
+          {grid.map((post) => (
+            <BlogCard key={post.slug} post={post} />
           ))}
         </div>
       )}
