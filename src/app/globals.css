@@ -1611,6 +1611,14 @@ main .bl-title {
     linear-gradient(180deg, rgb(255 255 255 / 96%), rgb(255 242 232 / 97%));
 }
 
+.pk-panel-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* copy */
 .pk-copy {
   position: relative;

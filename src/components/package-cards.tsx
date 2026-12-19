@@ -206,6 +206,15 @@ function FlowPanel({ pkg }: { pkg: FlutterPackage }) {
   );
 }
 
+function CoverPanel({ pkg }: { pkg: FlutterPackage }) {
+  return (
+    <div className="pk-panel pk-panel-cover" aria-hidden>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={pkg.cover} alt="" loading="lazy" decoding="async" />
+    </div>
+  );
+}
+
 const KINDS = [
   { Panel: ChartPanel, icon: "pk-icon-spark" },
   { Panel: AssistantPanel, icon: "pk-icon-flow" },
@@ -247,8 +256,19 @@ function cardVariants(i: number) {
   };
 }
 
-function PackageCard({ pkg, index, showLinks }: { pkg: FlutterPackage; index: number; showLinks: boolean }) {
-  const { Panel, icon } = KINDS[index % KINDS.length];
+function PackageCard({
+  pkg,
+  index,
+  showLinks,
+  covers,
+}: {
+  pkg: FlutterPackage;
+  index: number;
+  showLinks: boolean;
+  covers: boolean;
+}) {
+  const kind = KINDS[index % KINDS.length];
+  const Panel = covers ? CoverPanel : kind.Panel;
   const v = cardVariants(index);
   return (
     <motion.li
@@ -267,7 +287,7 @@ function PackageCard({ pkg, index, showLinks }: { pkg: FlutterPackage; index: nu
             <motion.h3 variants={v.heading}>{pkg.name}</motion.h3>
             <motion.p variants={v.desc}>{pkg.description}</motion.p>
             <motion.span className="pk-corner" variants={v.icon} aria-hidden>
-              <i className={icon} />
+              <i className={kind.icon} />
             </motion.span>
           </motion.div>
           <a
@@ -298,16 +318,19 @@ export function PackageCards({
   packages,
   limit,
   showLinks = false,
+  covers = false,
 }: {
   packages: FlutterPackage[];
   limit?: number;
   showLinks?: boolean;
+  /** Show each package's own illustration instead of the three repeating panels. */
+  covers?: boolean;
 }) {
   const list = typeof limit === "number" ? packages.slice(0, limit) : packages;
   return (
     <ul className="pk-grid" aria-label="Flutter packages">
       {list.map((pkg, i) => (
-        <PackageCard key={pkg.name} pkg={pkg} index={i} showLinks={showLinks} />
+        <PackageCard key={pkg.name} pkg={pkg} index={i} showLinks={showLinks} covers={covers} />
       ))}
     </ul>
   );

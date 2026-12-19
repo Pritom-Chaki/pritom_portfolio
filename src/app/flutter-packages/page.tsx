@@ -25,7 +25,7 @@ export default function FlutterPackagesPage() {
       </SectionHeading>
 
       <div className="mt-16">
-        <PackageCards packages={flutterPackages} showLinks />
+        <PackageCards packages={flutterPackages} showLinks covers />
       </div>
     </div>
   );
