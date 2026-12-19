@@ -29,6 +29,9 @@ export function ContactForm() {
       email: formData.get("email") as string,
       message: formData.get("message") as string,
       source,
+      // Spam checks, see api/contact/route.ts
+      contact_ref: formData.get("contact_ref") as string,
+      elapsed: Math.round(performance.now()),
     };
 
     try {
@@ -55,6 +58,11 @@ export function ContactForm() {
   return (
     <>
       <form onSubmit={handleSubmit}>
+        {/* Hidden from people; only bots fill this in. */}
+        <div hidden>
+          <input type="text" name="contact_ref" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" />
+        </div>
+
         <RevealGroup className="space-y-5">
           <RevealItem>
             <label htmlFor="name" className="block text-sm font-medium mb-1.5">
@@ -65,6 +73,7 @@ export function ContactForm() {
               id="name"
               name="name"
               required
+              maxLength={100}
               placeholder="Your name"
               className="field"
             />
@@ -79,6 +88,7 @@ export function ContactForm() {
               id="email"
               name="email"
               required
+              maxLength={254}
               placeholder="your@email.com"
               className="field"
             />
@@ -92,6 +102,7 @@ export function ContactForm() {
               id="message"
               name="message"
               required
+              maxLength={5000}
               rows={5}
               placeholder="Your message..."
               className="field resize-y"
