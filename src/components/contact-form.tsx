@@ -2,11 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import { RevealGroup, RevealItem } from "./motion";
+import { ThankYouDialog } from "./thank-you-dialog";
 
 export function ContactForm() {
   const searchParams = useSearchParams();
   const [source, setSource] = useState("direct");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const [sent, setSent] = useState({ open: false, name: "", email: "" });
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
@@ -19,7 +22,8 @@ export function ContactForm() {
     setStatus("loading");
     setErrorMessage("");
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     const data = {
       name: formData.get("name") as string,
       email: formData.get("email") as string,
@@ -39,8 +43,9 @@ export function ContactForm() {
         throw new Error(json.error || "Failed to send message");
       }
 
-      setStatus("success");
-      (e.target as HTMLFormElement).reset();
+      setStatus("idle");
+      setSent({ open: true, name: data.name.trim().split(/\s+/)[0], email: data.email });
+      form.reset();
     } catch (err) {
       setStatus("error");
       setErrorMessage(err instanceof Error ? err.message : "Something went wrong");
@@ -48,75 +53,75 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div>
-        <label htmlFor="name" className="block text-sm font-medium mb-1.5">
-          Name
-        </label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          required
-          placeholder="Your name"
-          className="field"
-        />
-      </div>
+    <>
+      <form onSubmit={handleSubmit}>
+        <RevealGroup className="space-y-5">
+          <RevealItem>
+            <label htmlFor="name" className="block text-sm font-medium mb-1.5">
+              Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              placeholder="Your name"
+              className="field"
+            />
+          </RevealItem>
 
-      <div>
-        <label htmlFor="email" className="block text-sm font-medium mb-1.5">
-          Email
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          required
-          placeholder="your@email.com"
-          className="field"
-        />
-      </div>
+          <RevealItem>
+            <label htmlFor="email" className="block text-sm font-medium mb-1.5">
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="your@email.com"
+              className="field"
+            />
+          </RevealItem>
 
-      <div>
-        <label htmlFor="message" className="block text-sm font-medium mb-1.5">
-          Message
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          rows={5}
-          placeholder="Your message..."
-          className="field resize-y"
-        />
-      </div>
+          <RevealItem>
+            <label htmlFor="message" className="block text-sm font-medium mb-1.5">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              rows={5}
+              placeholder="Your message..."
+              className="field resize-y"
+            />
+          </RevealItem>
 
-      {source !== "direct" && (
-        <p className="text-xs" style={{ color: "var(--muted-fg)" }}>
-          Source: {source}
-        </p>
-      )}
+          {source !== "direct" && (
+            <p className="text-xs" style={{ color: "var(--muted-fg)" }}>
+              Source: {source}
+            </p>
+          )}
 
-      <button
-        type="submit"
-        disabled={status === "loading"}
-        className="btn-primary w-full justify-center"
-        style={{ opacity: status === "loading" ? 0.7 : 1 }}
-      >
-        {status === "loading" ? "Sending..." : "Send Message"}
-      </button>
+          <RevealItem>
+            <button type="submit" disabled={status === "loading"} className="btn-primary send-btn" data-sending={status === "loading"}>
+              <span>{status === "loading" ? "Sending..." : "Send Message"}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" />
+              </svg>
+            </button>
+          </RevealItem>
 
-      {status === "success" && (
-        <p className="text-sm text-center font-medium" style={{ color: "var(--hot)" }}>
-          Message sent successfully! I&apos;ll get back to you soon.
-        </p>
-      )}
+          {status === "error" && (
+            <p role="alert" className="form-error">
+              {errorMessage}
+            </p>
+          )}
+        </RevealGroup>
+      </form>
 
-      {status === "error" && (
-        <p className="text-sm text-center font-medium" style={{ color: "#ef4444" }}>
-          {errorMessage}
-        </p>
-      )}
-    </form>
+      <ThankYouDialog {...sent} onClose={() => setSent((s) => ({ ...s, open: false }))} />
+    </>
   );
 }

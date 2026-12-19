@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/constants";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { ContactForm } from "@/components/contact-form";
 import { SectionHeading } from "@/components/section-heading";
+import { PlaneTrail } from "@/components/plane-trail";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 export const metadata: Metadata = {
@@ -85,7 +86,9 @@ export default function ContactPage() {
         Have a project in mind, want to collaborate, or just want to say hello? Feel free to reach out.
       </SectionHeading>
 
-      <div className="mx-auto mt-16 grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:px-10">
+      <PlaneTrail />
+
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:px-10">
         {/* Left: social links */}
         <div>
           <Reveal>
@@ -100,7 +103,7 @@ export default function ContactPage() {
                   href={method.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-5 border-t py-5"
+                  className="contact-row group flex items-center gap-5 border-t py-5"
                   style={{ borderColor: "var(--bdr)" }}
                 >
                   <span className="transition-colors group-hover:text-[var(--hot)]" style={{ color: "var(--muted-fg)" }}>
