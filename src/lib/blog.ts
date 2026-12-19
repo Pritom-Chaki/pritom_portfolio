@@ -16,8 +16,14 @@ export interface BlogPost {
   content: string;
 }
 
+/** Posts are live unless their frontmatter says `published: false`. */
+function isPublished(filename: string): boolean {
+  const raw = fs.readFileSync(path.join(BLOG_DIR, filename), "utf-8");
+  return matter(raw).data.published !== false;
+}
+
 export function getAllPosts(): BlogPost[] {
-  const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith(".mdx"));
+  const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith(".mdx") && isPublished(f));
 
   const posts = files.map((filename) => {
     const filePath = path.join(BLOG_DIR, filename);
